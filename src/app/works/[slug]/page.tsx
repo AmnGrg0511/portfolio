@@ -1,7 +1,11 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";import { ArrowLeft, ExternalLink } from "lucide-react";
+import Image from "next/image";
+import { notFound } from "next/navigation";
+import { ArrowLeft, ExternalLink } from "lucide-react";
 import { GithubIcon } from "@/components/brand-icons";
 import { projects, type Project } from "@/content/projects";
+import graceLogo from "@/assets/grace.png";
+import gphLogo from "@/assets/gph.png";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: slugify(p.name) }));
@@ -26,6 +30,8 @@ function findProject(slug: string) {
   return projects.find((p) => slugify(p.name) === slug);
 }
 
+const projectLogos = { gph: gphLogo, grace: graceLogo } as const;
+
 const statusCopy: Record<NonNullable<Project["status"]>, string> = {
   live: "live",
   building: "building",
@@ -49,9 +55,20 @@ export default async function WorkPage({ params }: PageProps<"/works/[slug]">) {
         </Link>
 
         <div className="mt-10 flex items-start justify-between gap-4">
-          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-            {project.name}
-          </h1>
+          <div className="flex items-center gap-4">
+            {project.logo && (
+              <Image
+                src={projectLogos[project.logo]}
+                alt={project.name}
+                width={56}
+                height={56}
+                className="rounded-lg object-contain"
+              />
+            )}
+            <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
+              {project.name}
+            </h1>
+          </div>
           {project.status && (
             <span className="shrink-0 font-mono text-xs uppercase tracking-widest text-accent">
               {statusCopy[project.status]}

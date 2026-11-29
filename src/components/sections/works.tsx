@@ -11,6 +11,7 @@ import { projects, type Project } from "@/content/projects";
 import { item } from "@/lib/motion";
 import { cn } from "@/lib/cn";
 import gphLogo from "@/assets/gph.png";
+import graceLogo from "@/assets/grace.png";
 
 const statusStyles: Record<NonNullable<Project["status"]>, string> = {
   live: "text-accent",
@@ -36,7 +37,7 @@ const techSlugs: Record<string, string> = {
   Shell: "gnubash",
 };
 
-const projectLogos = { gph: gphLogo } as const;
+const projectLogos = { gph: gphLogo, grace: graceLogo } as const;
 
 export function Works() {
   return (
